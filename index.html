@@ -1,0 +1,172 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#ffffff"><link rel="apple-touch-icon" href="/icon-192.png">
+<style>body{margin:0}[hidden]{display:none!important}</style></head><body>
+<title>Ron</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&display=swap">
+<style>
+/* one-screen phone app, all white */
+:root{--bg:#fff;--ink:#1b1f24;--line:#1b1f24;--soft:#eef2f6;--accent:#2f7de1;--font:'Pixelify Sans',monospace;color-scheme:light}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:17px}
+#app{height:100%;max-width:430px;margin:0 auto;display:flex;flex-direction:column;gap:10px;padding-block:12px;padding-inline:16px}
+header{text-align:center}
+h1{margin:0;font-size:30px;letter-spacing:3px}
+#face{width:168px;height:189px;display:block;margin:10px auto 4px;overflow:visible}
+#heart{fill:#2f7de1}
+#face[data-mood=happy] #heart{fill:#2fb36b}#face[data-mood=excited] #heart{fill:#ff9f1c}#face[data-mood=sad] #heart{fill:#6c6fd1}#face[data-mood=surprised] #heart{fill:#e84fa0}#face[data-mood=worried] #heart{fill:#e5484d}
+#armL,#armR,#bot{transform-box:view-box;transition:transform .3s}
+#armL{transform-origin:5.5px 15.5px}#armR{transform-origin:18.5px 15.5px}
+#face[data-mood=sad] #armL{transform:translate(0,1px) rotate(-6deg)}#face[data-mood=sad] #armR{transform:translate(0,1px) rotate(6deg)}
+#face[data-mood=sad] #head{transform:translate(4px,.8px)}
+#face[data-mood=surprised] #armL{transform:rotate(55deg)}#face[data-mood=surprised] #armR{transform:rotate(-55deg)}
+#face[data-mood=worried] #armL{transform:rotate(-30deg)}#face[data-mood=worried] #armR{transform:rotate(30deg)}
+#face[data-mood=excited] #bot{animation:bounce .5s ease-in-out 6}
+@keyframes bounce{50%{transform:translateY(-2px)}}
+#face.wave #armR{animation:wave .5s ease-in-out 5}
+@keyframes wave{0%,100%{transform:rotate(-130deg)}50%{transform:rotate(-165deg)}}
+.busy #face #armR{animation:scratch .35s ease-in-out infinite}
+@keyframes scratch{0%,100%{transform:rotate(-160deg)}50%{transform:rotate(-148deg)}}
+.talk #face #bot{animation:roll 1.6s ease-in-out infinite}
+@keyframes roll{25%{transform:translateX(-2px)}75%{transform:translateX(2px)}}
+.talk #tread{animation:tread .3s linear infinite}
+@keyframes tread{to{stroke-dashoffset:2}}
+#status{font-size:14px;color:var(--accent)}
+#voice{font-size:13px;padding:2px 8px;margin-top:4px}
+#note{font-size:13px;color:var(--accent)}
+#mic[aria-pressed="true"]{background:var(--accent);color:var(--bg);box-shadow:none}
+.eye{transform-origin:center;transform-box:fill-box;animation:blink 4s infinite}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.15)}}
+.busy #bulb{animation:pulse .5s steps(2) infinite}
+@keyframes pulse{50%{opacity:.2}}
+.talk #mouth{animation:talk .3s steps(2) infinite;transform-origin:center;transform-box:fill-box}
+@keyframes talk{50%{transform:scaleY(2.2)}}
+#log{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:4px}
+.m{max-width:85%;padding:8px 12px;border:3px solid var(--line);white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.35}
+.r{align-self:flex-start;background:var(--bg);box-shadow:4px 4px 0 var(--soft)}
+.u{align-self:flex-end;background:var(--soft)}
+#chips{display:flex;flex-wrap:wrap;gap:8px}
+button,input{font:inherit;color:var(--ink);background:var(--bg);border:3px solid var(--line);border-radius:0}
+button{cursor:pointer;padding:6px 10px;box-shadow:inset -3px -3px 0 var(--soft)}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+form{display:flex;gap:8px}
+input{flex:1;min-width:0;padding:10px}
+@media(max-height:700px){#face{width:112px;height:126px}#chips{display:none}}
+@media(max-height:520px){#face{width:72px;height:81px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<div id="app">
+<header>
+<h1>RON</h1>
+<svg id="face" viewBox="0 0 24 27" shape-rendering="crispEdges" role="img" aria-label="Ron, a white block robot">
+<g id="bot">
+<g id="armL"><path fill="#1b1f24" d="M4 15h3v8H4z"/><path fill="#fff" d="M4.6 15.6h1.8v3H4.6zM4.6 19.2h1.8v3.2H4.6z"/></g>
+<g id="armR"><path fill="#1b1f24" d="M17 15h3v8h-3z"/><path fill="#fff" d="M17.6 15.6h1.8v3h-1.8zM17.6 19.2h1.8v3.2h-1.8z"/></g>
+<path fill="#1b1f24" d="M11 14h2v1h-2zM7 15h10v8H7z"/><path fill="#fff" d="M7.7 15.7h8.6v6.6H7.7z"/>
+<path id="heart" d="M9.5 17h2v1h1v-1h2v2h-1v1h-1v1h-1v-1h-1v-1h-1z"/>
+<path fill="#1b1f24" d="M6 23h12v1h1v2h-1v1H6v-1H5v-2h1z"/><path id="tread" d="M7 25h10" stroke="#fff" stroke-width="1" stroke-dasharray="1 1"/>
+<g id="head" transform="translate(4 0)">
+<rect id="bulb" x="7" y="0" width="2" height="2" fill="#2f7de1"/><rect x="7.5" y="2" width="1" height="1" fill="#1b1f24"/>
+<path fill="#1b1f24" d="M3 3h10v1h1v10h-1v1H3v-1H2V4h1z"/><path fill="#fff" d="M3 4h10v10H3z"/>
+<path fill="#1b1f24" d="M1 7h1v4H1zM14 7h1v4h-1zM4 6h8v6H4z"/>
+<path id="eyes" class="eye" fill="#7fe3ff"/>
+<path id="mouth" fill="#7fe3ff"/>
+</g>
+</g>
+</svg>
+<div id="status" aria-live="polite">Ready</div>
+<button type="button" id="voice" aria-pressed="true">Voice: on</button>
+</header>
+<div id="log" aria-live="polite"></div>
+<div id="chips"><button type="button">Tell me a joke</button><button type="button">Help me study</button><button type="button">Plan my day</button></div>
+<div id="note" role="status"></div>
+<form id="gate" hidden><input id="code" type="password" placeholder="Passcode" aria-label="Passcode"><button>Save</button></form>
+<form id="f"><button type="button" id="mic" aria-pressed="false" hidden>Mic</button><input id="q" placeholder="Message Ron" autocomplete="off" aria-label="Message Ron" maxlength="2000"><button id="send">Send</button></form>
+</div>
+<script>
+const $=id=>document.getElementById(id),log=$('log'),history=[];
+let sample=null,busy=false;
+function add(cls,text){const d=document.createElement('div');d.className='m '+cls;d.textContent=text;log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
+const ready=Promise.resolve();
+sample=async(turns)=>{
+  let code='';try{code=localStorage.getItem('ronCode')||''}catch(e){}
+  const res=await fetch('/api/chat',{method:'POST',headers:{'content-type':'application/json','x-ron-code':encodeURIComponent(code)},body:JSON.stringify({messages:turns})});
+  if(res.status===401){askCode();throw{code:'not_granted'}}
+  if(!res.ok)throw{code:res.status===429?'rate_limited':'error'};
+  return res.json();
+};
+function askCode(){$('gate').hidden=false}
+$('gate').addEventListener('submit',e=>{e.preventDefault();try{localStorage.setItem('ronCode',$('code').value)}catch(x){}$('gate').hidden=true;$('note').textContent='Passcode saved. Send your message again.'});
+const RULES="You are Ron, a kind, cheerful robot assistant in a mobile chat app. Your replies are read aloud, so reply briefly in plain text without markdown or emoji. Begin every reply with one tag showing how you feel: [happy], [excited], [sad], [surprised], [worried] or [calm]. Match the user's feelings with care.\n\n";
+const MOODS={
+ happy:['M5 8h1V7h1v1h1v1H7V8H6v1H5zM9 8h1V7h1v1h1v1h-1V8h-1v1H9z','M6 10h1v.5h2V10h1v1H9v.5H7V11H6z',1.15,1.02,'Happy'],
+ excited:['M5 7h2v2H5zM9 7h2v2H9z','M6 9.8h4V11H9v.6H7V11H6z',1.35,1.12,'Excited'],
+ sad:['M5 8h2v1H5zM9 8h2v1H9z','M6 11h1v-.7h2v.7h1v.6H9V11H7v.6H6z',.85,.88,'Sad'],
+ surprised:['M5 6.8h2V9H5zM9 6.8h2V9H9z','M7 9.8h2v1.8H7z',1.3,1.05,'Surprised'],
+ worried:['M5 8h1v-.6h1V9H5zM9 7.4h1V8h1v1H9z','M6 10.8h1v-.5h1v.5h1v-.5h1v.6H9v.5H8v-.5H7v.5H6z',1,.95,'Worried'],
+ calm:['M5 7h2v2H5zM9 7h2v2H9z','M6.5 10h3v.7h-3z',1.1,1,'Calm']};
+let mood='calm',voiceOn=true;
+const synth=window.speechSynthesis;
+function feel(m){mood=MOODS[m]?m:'calm';$('face').setAttribute('data-mood',mood);$('eyes').setAttribute('d',MOODS[mood][0]);$('mouth').setAttribute('d',MOODS[mood][1])}
+function idle(){$('app').className='';$('status').textContent='Feeling '+MOODS[mood][4].toLowerCase()}
+function parse(t){const m=t.match(/^\s*\[(\w+)\]\s*/);if(m)return{mood:m[1].toLowerCase(),text:t.slice(m[0].length)};return{mood:null,text:/^\s*\[\w*$/.test(t)?'':t}}
+let current=null;
+function hush(){current=null;if(synth)synth.cancel()}
+function say(text){
+  if(!synth||!voiceOn||!text)return;
+  hush();
+  const u=current=new SpeechSynthesisUtterance(text),v=synth.getVoices().filter(v=>v.lang.startsWith('en'));
+  const pick=v.find(v=>/Daniel|David|Alex|Google UK English Male|Male/.test(v.name)&&!/Female/.test(v.name))||v[0];
+  if(pick)u.voice=pick;
+  u.pitch=MOODS[mood][2];u.rate=MOODS[mood][3];
+  u.onstart=()=>{if(current===u){$('app').className='talk';$('status').textContent='Talking'}};
+  u.onend=u.onerror=()=>{if(current===u&&!busy)idle()};
+  synth.speak(u);
+}
+if(synth)synth.getVoices();else{$('voice').disabled=true;$('voice').textContent='Voice not supported';}
+$('voice').addEventListener('click',()=>{voiceOn=!voiceOn;$('voice').textContent='Voice: '+(voiceOn?'on':'off');$('voice').setAttribute('aria-pressed',voiceOn);if(!voiceOn){hush();if(!busy)idle()}});
+function unlock(){if(synth&&voiceOn){hush();synth.speak(new SpeechSynthesisUtterance(''))}}
+let dict=null;
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!SR)$('note').textContent="Voice input isn't supported in this browser. You can type.";
+else{
+  const rec=new SR();let on=false;rec.lang='en-US';rec.interimResults=true;
+  const set=v=>{on=v;$('mic').setAttribute('aria-pressed',v);$('mic').textContent=v?'Stop':'Mic'};
+  $('mic').hidden=false;
+  rec.onresult=e=>{$('q').value=Array.from(e.results).map(x=>x[0].transcript).join('')};
+  rec.onerror=e=>{$('note').textContent=e.error==='not-allowed'?'Microphone is blocked. Allow it in your browser settings.':"I didn't catch that. Tap Mic to try again."};
+  rec.onend=()=>{set(false);if($('note').textContent.startsWith('Listening')){$('note').textContent='';ask($('q').value)}};
+  $('mic').addEventListener('click',()=>{unlock();if(on){rec.stop();return}hush();$('q').value='';$('note').textContent='Listening. Pause or tap Stop to send.';set(true);rec.start()});
+  dict={active:()=>on,stop:()=>{$('note').textContent='';rec.abort()}};
+}
+async function ask(text){
+  text=text.trim();if(!text||busy)return;
+  busy=true;let reply='';hush();$('send').disabled=true;$('mic').disabled=true;$('q').value='';
+  add('u',text);const out=add('r','...');
+  feel('calm');$('app').className='busy';$('status').textContent='Thinking';
+  await ready;
+  try{
+    if(!sample){out.textContent="My AI brain isn't available in this view. Open me on claude.ai while signed in.";}
+    else{
+      const turns=history.slice(-12).concat({role:'user',content:text});
+      turns[0]={role:'user',content:RULES+turns[0].content};
+      const res=await sample(turns,{cache:false,onText:({text})=>{const p=parse(text);if(p.mood)feel(p.mood);out.textContent=p.text||'...';log.scrollTop=log.scrollHeight}});
+      const p=parse(res.text);feel(p.mood);out.textContent=p.text;
+      history.push({role:'user',content:text},{role:'assistant',content:res.text});
+      reply=p.text;
+    }
+  }catch(e){feel('worried');
+    out.textContent=e&&e.code==='rate_limited'?"I need a short rest. Try again in a minute.":e&&e.code==='not_granted'?"Please enter your passcode, then send that again.":"I couldn't answer that. Please send it again.";
+    $('q').value=text;
+  }
+  busy=false;$('send').disabled=false;$('mic').disabled=false;idle();say(reply);
+}
+$('f').addEventListener('submit',e=>{e.preventDefault();if(dict&&dict.active())dict.stop();unlock();ask($('q').value)});
+$('chips').addEventListener('click',e=>{if(e.target.tagName==='BUTTON'){unlock();ask(e.target.textContent)}});
+feel('happy');
+add('r',"Hi, I'm Ron, your AI buddy. What can I help you with?");
+idle();
+$('face').classList.add('wave');setTimeout(()=>$('face').classList.remove('wave'),2600);
+</script>
+<script>if('serviceWorker'in navigator)navigator.serviceWorker.register('/sw.js')</script></body></html>
